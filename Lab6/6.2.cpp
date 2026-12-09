@@ -1,12 +1,12 @@
 #include <iostream>
-#include <unordered_set> // хеш-таблица для быстрого поиска
+#include <unordered_set>  // хеш-таблица для быстрого поиска
 #include <vector>
 
 // Функция поиска дубликатов
 // unordered_set даёт среднюю сложность O(1) на проверку наличия элемента
 std::vector<int> findDuplicates(const std::vector<int>& lst) {
-    std::unordered_set<int> seen;       // уже встречавшиеся числа
-    std::unordered_set<int> duplicates; // числа, встретившиеся более одного раза
+    std::unordered_set<int> seen;        // уже встречавшиеся числа
+    std::unordered_set<int> duplicates;  // числа, встретившиеся более одного раза
 
     for (int x : lst) {
         if (seen.count(x)) {

@@ -1,22 +1,22 @@
 
-#include <algorithm> // sort, unique, minmax_element
-#include <iostream>  // ввод/вывод
-#include <numeric>   // accumulate (сумма)
-#include <random>    // генерация случайных чисел
-#include <vector>    // динамический массив
+#include <algorithm>  // sort, unique, minmax_element
+#include <iostream>   // ввод/вывод
+#include <numeric>    // accumulate (сумма)
+#include <random>     // генерация случайных чисел
+#include <vector>     // динамический массив
 
 int main() {
     // Инициализация генератора случайных чисел
-    std::mt19937 rng(42);                           // фиксированное зерно для воспроизводимости
-    std::uniform_int_distribution<int> dist(1, 50); // диапазон [1; 50]
-int N;
-    std::cout << "Введите N: "; 
+    std::mt19937 rng(42);                            // фиксированное зерно для воспроизводимости
+    std::uniform_int_distribution<int> dist(1, 50);  // диапазон [1; 50]
+    int N;
+    std::cout << "Введите N: ";
     std::cin >> N;
     // 1. Создаём список из N случайных чисел
     std::vector<int> numbers;
-    numbers.reserve(N); // резервируем память — оптимизация
+    numbers.reserve(N);  // резервируем память — оптимизация
     for (int i = 0; i < N; ++i) {
-        numbers.push_back(dist(rng)); // добавляем случайное число
+        numbers.push_back(dist(rng));  // добавляем случайное число
     }
 
     // Вывод исходного списка
