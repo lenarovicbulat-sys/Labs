@@ -1,18 +1,20 @@
 #include <iostream>
 #include <string>
-#include <sstream>
+#include <sstream>   // std::istringstream — для разбиения строки на слова
+// Функция подсчёта слов
+// istringstream >> word автоматически пропускает любые пробелы
 int countWords(const std::string& text) {
-std::istringstream iss(text);
+std::istringstream iss(text);   // создаём поток из строки
 std::string word;
 int count = 0;
-while (iss >> word) {
+while (iss >> word) {           // читаем слова, пока есть
 ++count;
 }
 return count;
 }
 int main() {
-std::cout << countWords("Python это здорово") << "\n";
-std::cout << countWords("  много   пробелов  здесь  ") << "\n";
-std::cout << countWords("") << "\n";
+std::cout << countWords("Python это здорово") << "\n";          // 3
+std::cout << countWords("  много   пробелов  здесь  ") << "\n"; // 3
+std::cout << countWords("") << "\n";                            // 0
 return 0;
 }
