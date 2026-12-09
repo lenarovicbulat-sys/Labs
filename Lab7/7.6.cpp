@@ -1,6 +1,6 @@
-#include <cctype>    // std::isalpha
+#include <cctype>  // std::isalpha
 #include <iostream>
-#include <sstream>   // std::istringstream
+#include <sstream>  // std::istringstream
 #include <string>
 
 // Очистка слова: оставляем ASCII-буквы и байты кириллицы (UTF-8)
