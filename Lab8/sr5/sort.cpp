@@ -11,8 +11,22 @@ int main() {
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
 #endif
-    // Исходный список слов
-    std::vector<std::string> words = {"apple", "banana", "kiwi", "pear", "fig", "date", "plum"};
+    // Вводим количество слов
+    int count;
+    std::cout << "Введите количество слов: ";
+    std::cin >> count;
+    if (count < 0) {
+        std::cout << "Ошибка: количество не может быть отрицательным\n";
+        return 1;
+    }
+    // Вводим слова по одному
+    std::vector<std::string> words;
+    for (int i = 0; i < count; ++i) {
+        std::string word;
+        std::cout << "Слово " << (i + 1) << ": ";
+        std::getline(std::cin >> std::ws, word);
+        words.push_back(word);
+    }
     // Лямбда-компаратор: сначала по длине, затем по алфавиту
     std::sort(words.begin(), words.end(), [](const std::string& a, const std::string& b) {
         // Разная длина — короткое слово идёт раньше
