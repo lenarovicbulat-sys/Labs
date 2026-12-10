@@ -10,13 +10,25 @@ int main() {
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
 #endif
+    // Вводим радиус круга
+    double radius;
+    std::cout << "Введите радиус круга: ";
+    std::cin >> radius;
     // Круг с pi по умолчанию
-    std::cout << "Площадь круга (r = 5) = " << circleArea(5) << "\n";
+    std::cout << "Площадь круга = " << circleArea(radius) << "\n";
     // Круг с явно заданной точностью pi
-    std::cout << "Площадь круга (r = 5, pi = 3.14) = " << circleArea(5, 3.14) << "\n";
-    // Прямоугольник
-    std::cout << "Площадь прямоугольника (4 x 6) = " << rectangleArea(4, 6) << "\n";
-    // Треугольник
-    std::cout << "Площадь треугольника (основание 3, высота 4) = " << triangleArea(3, 4) << "\n";
+    std::cout << "Площадь круга (pi = 3.14) = " << circleArea(radius, 3.14) << "\n";
+    // Вводим стороны прямоугольника
+    double width;
+    double height;
+    std::cout << "Введите стороны прямоугольника: ";
+    std::cin >> width >> height;
+    std::cout << "Площадь прямоугольника = " << rectangleArea(width, height) << "\n";
+    // Вводим основание и высоту треугольника
+    double base;
+    double triangleHeight;
+    std::cout << "Введите основание и высоту треугольника: ";
+    std::cin >> base >> triangleHeight;
+    std::cout << "Площадь треугольника = " << triangleArea(base, triangleHeight) << "\n";
     return 0;
 }
