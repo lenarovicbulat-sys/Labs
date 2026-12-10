@@ -30,9 +30,20 @@ int main() {
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
 #endif
+    // Вводим основание и показатель степени
+    long long baseInput;
+    int expInput;
+    std::cout << "Введите основание: ";
+    std::cin >> baseInput;
+    std::cout << "Введите показатель степени (0..20): ";
+    std::cin >> expInput;
+    if (expInput < 0 || expInput > 20) {
+        std::cout << "Ошибка: показатель должен быть от 0 до 20\n";
+        return 1;
+    }
     // volatile не даёт оптимизатору вычислить степень один раз
-    volatile long long base = 2;
-    volatile int exp = 20;
+    volatile long long base = baseInput;
+    volatile int exp = expInput;
     // Накопительные суммы, чтобы циклы не были выброшены
     volatile long long sumRec = 0;
     volatile long long sumIter = 0;
