@@ -6,6 +6,7 @@
 #ifdef _WIN32
 #include <windows.h>
 #endif
+// Убирает знаки препинания по краям слова и приводит буквы к нижнему регистру
 std::string cleanWord(const std::string& word) {
 std::size_t begin = 0;
 std::size_t end = word.size();
@@ -21,6 +22,7 @@ ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
 }
 return result;
 }
+// Делит строку на слова по пробелам и символам табуляции
 std::vector<std::string> splitWords(const std::string& text) {
 std::vector<std::string> words;
 std::string current;
@@ -41,6 +43,7 @@ return words;
 }
 int main() {
 #ifdef _WIN32
+// Переключаем консоль Windows на UTF-8
 SetConsoleCP(CP_UTF8);
 SetConsoleOutputCP(CP_UTF8);
 #endif
