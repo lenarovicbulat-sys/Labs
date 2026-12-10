@@ -60,21 +60,41 @@ int main() {
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
 #endif
-    // Демонстрация суммы цифр
-    std::cout << "Сумма цифр 12345 = " << sumDigits(12345) << "\n";
-    // Демонстрация переворота строки
-    std::cout << "Переворот hello = " << reverseString("hello") << "\n";
-    // Демонстрация проверки палиндрома
-    std::string word1 = "level";
-    std::string word2 = "hello";
-    int last1 = static_cast<int>(word1.size()) - 1;
-    int last2 = static_cast<int>(word2.size()) - 1;
-    std::cout << word1 << ": " << (isPalindrome(word1, 0, last1) ? "да" : "нет") << "\n";
-    std::cout << word2 << ": " << (isPalindrome(word2, 0, last2) ? "да" : "нет") << "\n";
-    // Демонстрация бинарного поиска
-    std::vector<int> numbers = {1, 3, 5, 7, 9, 11};
+    // Вводим число для рекурсивной суммы цифр
+    int number;
+    std::cout << "Введите целое число: ";
+    std::cin >> number;
+    if (number < 0) {
+        std::cout << "Ошибка: число должно быть неотрицательным\n";
+        return 1;
+    }
+    std::cout << "Сумма цифр " << number << " = " << sumDigits(number) << "\n";
+    // Вводим строку для переворота и проверки палиндрома
+    std::string text;
+    std::cout << "Введите строку: ";
+    std::getline(std::cin >> std::ws, text);
+    std::cout << "Переворот " << text << " = " << reverseString(text) << "\n";
+    int last = static_cast<int>(text.size()) - 1;
+    std::cout << text << ": " << (isPalindrome(text, 0, last) ? "да" : "нет") << "\n";
+    // Вводим размер и элементы отсортированного массива
+    int size;
+    std::cout << "Введите размер массива: ";
+    std::cin >> size;
+    if (size < 0) {
+        std::cout << "Ошибка: размер не может быть отрицательным\n";
+        return 1;
+    }
+    std::vector<int> numbers(size);
+    std::cout << "Введите " << size << " чисел по возрастанию: ";
+    for (int i = 0; i < size; ++i) {
+        std::cin >> numbers[i];
+    }
+    // Вводим искомое значение
+    int target;
+    std::cout << "Введите искомое число: ";
+    std::cin >> target;
     int lastIndex = static_cast<int>(numbers.size()) - 1;
-    std::cout << "Индекс 7 = " << binarySearch(numbers, 7, 0, lastIndex) << "\n";
-    std::cout << "Индекс 4 = " << binarySearch(numbers, 4, 0, lastIndex) << "\n";
+    std::cout << "Индекс " << target << " = " << binarySearch(numbers, target, 0, lastIndex)
+              << "\n";
     return 0;
 }
