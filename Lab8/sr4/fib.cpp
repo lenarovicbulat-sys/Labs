@@ -34,20 +34,26 @@ int main() {
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
 #endif
+    // Вводим n для версии с кэшем
+    int n;
+    std::cout << "Введите n для fib с кэшем (0..90): ";
+    std::cin >> n;
+    if (n < 0 || n > 90) {
+        std::cout << "Ошибка: n должно быть от 0 до 90\n";
+        return 1;
+    }
+    // Вводим k для версии без кэша
+    int k;
+    std::cout << "Введите k для fib без кэша (0..30): ";
+    std::cin >> k;
+    if (k < 0 || k > 30) {
+        std::cout << "Ошибка: k должно быть от 0 до 30\n";
+        return 1;
+    }
     // Кэш для мемоизации
     std::unordered_map<int, long long> cache;
-    // Выводим первые одиннадцать чисел
-    std::cout << "fib(0..10): ";
-    for (int i = 0; i <= 10; ++i) {
-        std::cout << fibMemo(i, cache);
-        if (i < 10) {
-            std::cout << " ";
-        }
-    }
-    std::cout << "\n";
-    // Большое число с кэшем считается быстро
-    std::cout << "fib(50) с кэшем = " << fibMemo(50, cache) << "\n";
-    // Без кэша даже fib(30) считается заметно дольше
-    std::cout << "fib(30) без кэша = " << fibSlow(30) << "\n";
+    // Выводим результаты обеих версий
+    std::cout << "fib(" << n << ") с кэшем = " << fibMemo(n, cache) << "\n";
+    std::cout << "fib(" << k << ") без кэша = " << fibSlow(k) << "\n";
     return 0;
 }
