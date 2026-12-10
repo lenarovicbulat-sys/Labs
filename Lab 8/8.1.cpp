@@ -1,16 +1,17 @@
 #include <iostream>
+// Функция проверки простоты числа
 bool isPrime(int n) {
-if (n < 2) return false;
-for (int i = 2; i * i <= n; ++i) {
-if (n % i == 0) return false;
+if (n < 2) return false; // 0 и 1 не простые
+for (int i = 2; i * i <= n; ++i) { // делители ищем до корня из n
+if (n % i == 0) return false; // найден делитель
 }
-return true;
+return true; // делителей нет
 }
 int main() {
 int n;
 std::cout << "Введите число: ";
 std::cin >> n;
-if (isPrime(n)) {
+if (isPrime(n)) { // вызов функции
 std::cout << n << " - простое число\n";
 } else {
 std::cout << n << " - не простое число\n";
