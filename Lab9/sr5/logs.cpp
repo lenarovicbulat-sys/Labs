@@ -5,6 +5,7 @@
 #ifdef _WIN32
 #include <windows.h>
 #endif
+// Проверяет, что строка имеет вид [IP] [STATUS]
 bool hasLogFormat(const std::string& line) {
 std::size_t firstOpen = line.find('[');
 std::size_t firstClose = line.find(']');
@@ -21,12 +22,14 @@ return false;
 std::size_t secondClose = line.find(']', secondOpen + 1);
 return secondClose != std::string::npos;
 }
+// Возвращает текст в квадратных скобках, начиная с позиции openPos
 std::string extractField(const std::string& line, std::size_t openPos) {
 std::size_t closePos = line.find(']', openPos + 1);
 return line.substr(openPos + 1, closePos - openPos - 1);
 }
 int main() {
 #ifdef _WIN32
+// Переключаем консоль Windows на UTF-8
 SetConsoleCP(CP_UTF8);
 SetConsoleOutputCP(CP_UTF8);
 #endif
@@ -36,6 +39,7 @@ if (!(std::cin >> count) || count < 0) {
 std::cout << "Ошибка: количество не может быть отрицательным\n";
 return 1;
 }
+// Убираем перевод строки после числа
 std::cin.ignore();
 std::set<std::string> addresses;
 std::map<std::string, int> requests;
