@@ -6,6 +6,7 @@
 #endif
 int main() {
 #ifdef _WIN32
+// Переключаем консоль Windows на UTF-8
 SetConsoleCP(CP_UTF8);
 SetConsoleOutputCP(CP_UTF8);
 #endif
@@ -15,6 +16,7 @@ if (!(std::cin >> count) || count < 0) {
 std::cout << "Ошибка: количество должно быть неотрицательным\n";
 return 1;
 }
+// Убираем перевод строки после числа
 std::cin.ignore();
 std::set<std::string> addresses;
 for (int i = 0; i < count; ++i) {
