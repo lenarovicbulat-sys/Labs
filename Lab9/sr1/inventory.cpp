@@ -5,6 +5,7 @@
 #include <windows.h>
 #endif
 using Inventory = std::map<std::string, int>;
+// Добавляет новый товар, если такого названия ещё нет
 bool addProduct(Inventory& inventory, const std::string& name, int quantity) {
 if (inventory.find(name) != inventory.end()) {
 return false;
@@ -12,6 +13,7 @@ return false;
 inventory[name] = quantity;
 return true;
 }
+// Обновляет количество уже существующего товара
 bool updateQuantity(Inventory& inventory, const std::string& name, int quantity) {
 if (inventory.find(name) == inventory.end()) {
 return false;
@@ -19,9 +21,11 @@ return false;
 inventory[name] = quantity;
 return true;
 }
+// Удаляет товар со склада
 bool removeProduct(Inventory& inventory, const std::string& name) {
 return inventory.erase(name) > 0;
 }
+// Выводит весь склад в порядке названий
 void printInventory(const Inventory& inventory) {
 if (inventory.empty()) {
 std::cout << "Склад пуст\n";
@@ -33,6 +37,7 @@ std::cout << name << ": " << quantity << "\n";
 }
 int main() {
 #ifdef _WIN32
+// Переключаем консоль Windows на UTF-8
 SetConsoleCP(CP_UTF8);
 SetConsoleOutputCP(CP_UTF8);
 #endif
