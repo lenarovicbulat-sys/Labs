@@ -5,6 +5,7 @@
 #include <windows.h>
 #endif
 using PhoneBook = std::map<std::string, std::string>;
+// Добавляет контакт, если имени ещё нет в книге
 bool addContact(PhoneBook& book, const std::string& name, const std::string& phone) {
 if (book.find(name) != book.end()) {
 return false;
@@ -12,6 +13,7 @@ return false;
 book[name] = phone;
 return true;
 }
+// Ищет телефон по имени и выводит результат
 void findContact(const PhoneBook& book, const std::string& name) {
 auto it = book.find(name);
 if (it == book.end()) {
@@ -20,7 +22,9 @@ std::cout << "Контакт не найден: " << name << "\n";
 std::cout << it->first << ": " << it->second << "\n";
 }
 }
+// Удаляет контакт по имени
 bool removeContact(PhoneBook& book, const std::string& name) { return book.erase(name) > 0; }
+// Выводит все контакты в порядке имён
 void printContacts(const PhoneBook& book) {
 if (book.empty()) {
 std::cout << "Книга пуста\n";
@@ -32,6 +36,7 @@ std::cout << name << ": " << phone << "\n";
 }
 int main() {
 #ifdef _WIN32
+// Переключаем консоль Windows на UTF-8
 SetConsoleCP(CP_UTF8);
 SetConsoleOutputCP(CP_UTF8);
 #endif
