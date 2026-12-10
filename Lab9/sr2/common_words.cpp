@@ -6,6 +6,7 @@
 #ifdef _WIN32
 #include <windows.h>
 #endif
+// Делит строку на слова по пробелам
 std::vector<std::string> splitWords(const std::string& text) {
 std::vector<std::string> words;
 std::string current;
@@ -26,6 +27,7 @@ return words;
 }
 int main() {
 #ifdef _WIN32
+// Переключаем консоль Windows на UTF-8
 SetConsoleCP(CP_UTF8);
 SetConsoleOutputCP(CP_UTF8);
 #endif
