@@ -10,18 +10,25 @@ int main() {
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
 #endif
-    // Демонстрируем работу математических функций
-    std::cout << "3 + 5 = " << add(3, 5) << "\n";
-    std::cout << "10 - 4 = " << subtract(10, 4) << "\n";
-    std::cout << "3 * 4 = " << multiply(3, 4) << "\n";
-    // Выводим константы из модуля
-    std::cout << "PI = " << PI << "\n";
-    std::cout << "E = " << E << "\n";
-    // Проверяем обработку деления на ноль
+    // Вводим два числа для демонстрации функций модуля
+    double a;
+    double b;
+    std::cout << "Введите первое число: ";
+    std::cin >> a;
+    std::cout << "Введите второе число: ";
+    std::cin >> b;
+    // Выводим результаты арифметических операций
+    std::cout << a << " + " << b << " = " << add(a, b) << "\n";
+    std::cout << a << " - " << b << " = " << subtract(a, b) << "\n";
+    std::cout << a << " * " << b << " = " << multiply(a, b) << "\n";
+    // Деление может выбросить исключение при нулевом делителе
     try {
-        std::cout << divide(10, 0) << "\n";
+        std::cout << a << " / " << b << " = " << divide(a, b) << "\n";
     } catch (const std::exception& e) {
         std::cout << "Ошибка: " << e.what() << "\n";
     }
+    // Выводим константы из модуля
+    std::cout << "PI = " << PI << "\n";
+    std::cout << "E = " << E << "\n";
     return 0;
 }
