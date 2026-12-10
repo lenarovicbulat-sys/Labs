@@ -6,6 +6,7 @@
 #endif
 using Batch = std::vector<std::string>;
 using Batches = std::vector<Batch>;
+// Разбивает список слов на партии заданного размера
 Batches splitIntoBatches(const std::vector<std::string>& items, int size) {
 Batches batches;
 if (size <= 0) {
@@ -26,6 +27,7 @@ return batches;
 }
 int main() {
 #ifdef _WIN32
+// Переключаем консоль Windows на UTF-8
 SetConsoleCP(CP_UTF8);
 SetConsoleOutputCP(CP_UTF8);
 #endif
