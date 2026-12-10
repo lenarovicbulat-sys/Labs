@@ -2,6 +2,7 @@
 #ifdef _WIN32
 #include <windows.h>
 #endif
+// Возвращает очередное число Фибоначчи и сдвигает состояние генератора
 long long nextFibonacci(long long& current, long long& next) {
 long long value = current;
 current = next;
@@ -10,6 +11,7 @@ return value;
 }
 int main() {
 #ifdef _WIN32
+// Переключаем консоль Windows на UTF-8
 SetConsoleCP(CP_UTF8);
 SetConsoleOutputCP(CP_UTF8);
 #endif
