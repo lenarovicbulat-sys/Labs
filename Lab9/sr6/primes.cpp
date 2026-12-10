@@ -3,6 +3,7 @@
 #ifdef _WIN32
 #include <windows.h>
 #endif
+// Проверяет, есть ли у числа делитель среди уже найденных простых чисел
 bool isPrime(int number, const std::vector<int>& primes) {
 for (int prime : primes) {
 if (prime * prime > number) {
@@ -14,6 +15,7 @@ return false;
 }
 return true;
 }
+// Считает первые count простых чисел
 std::vector<int> firstPrimes(int count) {
 std::vector<int> primes;
 int candidate = 2;
@@ -27,6 +29,7 @@ return primes;
 }
 int main() {
 #ifdef _WIN32
+// Переключаем консоль Windows на UTF-8
 SetConsoleCP(CP_UTF8);
 SetConsoleOutputCP(CP_UTF8);
 #endif
